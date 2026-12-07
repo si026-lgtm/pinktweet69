@@ -9,7 +9,7 @@
     gtag('config', 'G-HTCWQS2H21');
   </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   
   <title>弁当箱</title>
   <meta name="description" content="弁当箱">
@@ -28,21 +28,18 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       background-color: #000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       overflow: hidden;
     }
 
     img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       display: block;
     }
   </style>
