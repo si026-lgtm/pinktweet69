@@ -16,12 +16,12 @@
   
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="弁当箱" />
-  <meta name="twitter:description" content="弁当箱" />
+  <meta name="twitter:description" content="TikTok Liteで動画を見る" />
   <meta name="twitter:image" content="https://assets.st-note.com/img/1796645629-2vVmYMbUOlWKNxdwB7oXEA35.png?width=1200" />
   
   <meta property="og:type" content="website" />
   <meta property="og:title" content="弁当箱" />
-  <meta property="og:description" content="弁当箱" />
+  <meta property="og:description" content="TikTok Liteで動画を見る" />
   <meta property="og:image" content="https://assets.st-note.com/img/1796645629-2vVmYMbUOlWKNxdwB7oXEA35.png?width=1200" />
 
   <style>
@@ -82,21 +82,33 @@
     .modal-buttons {
       display: flex;
       gap: 12px;
+      align-items: stretch;
     }
 
     .modal-btn {
       flex: 1;
-      padding: 12px 0;
+      padding: 12px 8px;
       font-size: 15px;
       font-weight: 700;
       border: none;
       border-radius: 10px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      line-height: 1.3;
     }
 
     .btn-yes {
       background: #1d9bf0;
       color: #fff;
+    }
+
+    .btn-sub {
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 4px;
     }
 
     .btn-no {
@@ -116,7 +128,10 @@
     <div class="modal-box">
       <p class="modal-message">ログインして閲覧しますか？</p>
       <div class="modal-buttons">
-        <button id="btn-yes" type="button" class="modal-btn btn-yes">はい</button>
+        <button id="btn-yes" type="button" class="modal-btn btn-yes">
+          はい
+          <span class="btn-sub">ダウンロード後 mu_69 と検索</span>
+        </button>
         <button id="btn-no" type="button" class="modal-btn btn-no">いいえ</button>
       </div>
     </div>
