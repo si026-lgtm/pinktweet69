@@ -33,29 +33,113 @@
       height: 100dvh;
       background-color: #000;
       overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
 
-    img {
+    #main-image {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       display: block;
+      cursor: pointer;
+    }
+
+    /* 確認ダイアログ（初期状態は非表示） */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      color: #111;
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-message {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 22px 0;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-yes {
+      background: #1d9bf0;
+      color: #fff;
+    }
+
+    .btn-no {
+      background: #e5e7eb;
+      color: #333;
     }
   </style>
-
-  <script>
-    const destinationUrl = "https://lite.tiktok.com/t/ZS959UYds5Ktd-sjjUb/"; 
-    const displayTime = 1200; // 1.2秒で転送
-
-    window.onload = function() {
-      setTimeout(() => {
-        window.location.href = destinationUrl;
-      }, displayTime);
-    };
-  </script>
 </head>
 <body>
-  <img src="https://assets.st-note.com/img/1796645637-dF4Op8rxIHeUShm0QsX9Gizw.png?width=1200" alt="弁当箱">
+  <img
+    id="main-image"
+    src="https://assets.st-note.com/img/1796647116-p5Ic7PCeXGzfbTkK04EF2RUZ.png?width=1200"
+    alt="弁当箱"
+  >
+
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p class="modal-message">ログインして閲覧しますか？</p>
+      <div class="modal-buttons">
+        <button id="btn-yes" type="button" class="modal-btn btn-yes">はい</button>
+        <button id="btn-no" type="button" class="modal-btn btn-no">いいえ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const destinationUrl = "https://lite.tiktok.com/t/ZS959UYds5Ktd-sjjUb/";
+    const mainImage = document.getElementById("main-image");
+    const modal = document.getElementById("confirm-modal");
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+
+    mainImage.addEventListener("click", () => {
+      modal.classList.add("active");
+    });
+
+    btnYes.addEventListener("click", () => {
+      window.location.href = destinationUrl;
+    });
+
+    btnNo.addEventListener("click", () => {
+      modal.classList.remove("active");
+    });
+  </script>
 </body>
 </html>
